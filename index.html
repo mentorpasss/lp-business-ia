@@ -201,7 +201,7 @@ footer button:hover{color:oklch(0.13 0.005 85 / 80%)}
 <div class="overlay" id="apply" role="dialog" aria-modal="true" aria-label="Postuler à l'accompagnement">
   <div class="dialog form">
     <button type="button" class="close" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    <iframe id="sf-frame" data-src="https://p.scaleflow.fr/f/ftndmkt3qxph" title="Base44 - Ads - Alex"></iframe>
+    <iframe id="sf-frame" title="Postuler à l'accompagnement"></iframe>
   </div>
 </div>
 <div class="overlay" id="legal" role="dialog" aria-modal="true" aria-labelledby="lg-title">
@@ -227,12 +227,37 @@ footer button:hover{color:oklch(0.13 0.005 85 / 80%)}
 
 <script>
 {
-  /* ---- RÉGLAGES ---- */
-  // Page vers laquelle on envoie le lead après le formulaire (même comportement que Lovable : /confirmation).
-  const CONFIRMATION_URL = "/confirmation";
+  /* ================= RÉPARTITION DES LEADS ENTRE CLOSERS =================
+     Change uniquement les pourcentages ("part") : le total doit faire 100.
+     Test : ajoute ?closer=alex ou ?closer=angel à l'adresse pour forcer un closer. */
+  const CLOSERS = {
+    alex:  { part: 50, form: "https://p.scaleflow.fr/f/ftndmkt3qxph", confirmation: "/confirmation-alex/" },
+    angel: { part: 50, form: "https://p.scaleflow.fr/f/mbgwfq6e7vr9", confirmation: "/confirmation-angel/" },
+  };
+  /* ====================================================================== */
+
+  const STORE_KEY = "lp_closer";
+  const pickCloser = () => {
+    const forced = new URLSearchParams(location.search).get("closer");
+    if (forced && CLOSERS[forced]) return forced;            // mode test, non mémorisé
+    try {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (saved && CLOSERS[saved]) return saved;              // même closer s'il revient
+    } catch (e) {}
+    const names = Object.keys(CLOSERS);
+    const total = names.reduce((s, n) => s + CLOSERS[n].part, 0);
+    let r = Math.random() * total, chosen = names[names.length - 1];
+    for (const n of names) { if (r < CLOSERS[n].part) { chosen = n; break; } r -= CLOSERS[n].part; }
+    try { localStorage.setItem(STORE_KEY, chosen); } catch (e) {}
+    return chosen;
+  };
+  const CLOSER = pickCloser();
+  document.documentElement.dataset.closer = CLOSER;
+
+  const CONFIRMATION_URL = CLOSERS[CLOSER].confirmation;
   const CONFIRMATION_MESSAGE = "map-scale:form-confirmation";
   const CONFIRMATION_DELAY_MS = 500;
-  const ALLOWED_ORIGINS = [location.origin, "https://simonpradal.com", "https://www.simonpradal.com", "https://storyglow-video-landing.lovable.app"];
+  const ALLOWED_ORIGINS = [location.origin, "https://simonpradal.com", "https://www.simonpradal.com", "https://ia.simonpradal.com", "https://gratuit.simonpradal.com", "https://storyglow-video-landing.lovable.app"];
 
   const EMAIL = "simon@mentorpass.fr";
   const DOCS = {
@@ -284,7 +309,7 @@ footer button:hover{color:oklch(0.13 0.005 85 / 80%)}
   const close = (el) => { el.classList.remove("open"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
 
   document.querySelectorAll("[data-apply]").forEach((b) => b.addEventListener("click", () => {
-    if (!frame.src) frame.src = frame.dataset.src;
+    if (!frame.src) frame.src = CLOSERS[CLOSER].form;
     open(applyEl);
   }));
   document.querySelectorAll("[data-legal]").forEach((b) => b.addEventListener("click", () => {

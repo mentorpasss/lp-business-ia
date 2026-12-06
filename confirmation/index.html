@@ -22,6 +22,11 @@ fbq('init','2554694298374357');
 fbq('track','PageView');
 </script>
 
+<script>
+// Page générique : redirige vers la confirmation du closer attribué sur la LP.
+(function(){var c="alex";try{var s=localStorage.getItem("lp_closer");if(s==="alex"||s==="angel")c=s;}catch(e){}
+if(window.parent===window)location.replace("/confirmation-"+c+"/");})();
+</script>
 <!-- Wistia -->
 <script src="https://fast.wistia.com/player.js" async></script>
 <script src="https://fast.wistia.com/embed/y855t9sbr9.js" async type="module"></script>

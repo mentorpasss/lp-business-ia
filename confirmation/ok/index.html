@@ -84,12 +84,19 @@ wistia-player[media-id='r52z2tyzze']:not(:defined){background:center / contain n
 .top h1 em{color:var(--gold);font-style:italic}
 .top h1 small{display:block;margin-top:.5rem;font-size:1rem;line-height:1.4;font-weight:600;font-style:normal;color:var(--muted-foreground)}
 .top .player{margin-top:1.75rem;overflow:hidden;border-radius:1.5rem;border:1px solid oklch(0.88 0.1 92 / 40%);background:oklch(0.18 0.008 85);box-shadow:0 10px 15px -3px rgb(0 0 0 / .1),0 4px 6px -4px rgb(0 0 0 / .1)}
-@media(min-width:640px){.top{padding:3.5rem 1.5rem 3.5rem}.top h1{font-size:3rem}.top h1 small{font-size:1.125rem}}
+.top .free{display:block;margin-top:.35rem;font-style:italic;text-decoration:underline;text-decoration-color:#dc2626;text-decoration-thickness:.09em;text-underline-offset:.14em}
+.top .why{margin:1.5rem auto 0;max-width:24rem;font-size:1rem;line-height:1.5;font-weight:600;text-wrap:balance;color:var(--muted-foreground)}
+.top .why b{color:var(--foreground);font-weight:800}
+.top .goal{margin-top:1rem;display:inline-flex;align-items:center;gap:.5rem;border-radius:9999px;border:1px solid oklch(0.88 0.1 92 / 30%);background:oklch(0.88 0.1 92 / 14%);padding:.5rem 1rem;font-size:.875rem;font-weight:700;color:var(--gold)}
+.top .goal i{height:.375rem;width:.375rem;flex-shrink:0;border-radius:9999px;background:var(--gold)}
+@media(min-width:640px){.top{padding:3.5rem 1.5rem 3.5rem}.top h1{font-size:3rem}.top .why{font-size:1.125rem}.top .goal{font-size:1rem}}
 </style>
 <section class="top">
   <div class="wrap">
-    <h1>Lancer une <em>agence IA</em><small>(comprendre le business)</small></h1>
+    <h1>Lancer une <em>agence IA</em><span class="free">gratuitement</span></h1>
     <div class="player"><wistia-player media-id="648epcmzio" aspect="1.7777777777777777"></wistia-player></div>
+    <p class="why"><b>Mon intérêt ?</b> M'associer avec les meilleurs profils de l'accompagnement.</p>
+    <span class="goal"><i></i>Objectif 5 000 à 6 000 € en 3 mois</span>
   </div>
 </section>
 

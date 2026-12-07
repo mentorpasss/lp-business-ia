@@ -323,7 +323,7 @@ footer button:hover{color:oklch(0.13 0.005 85 / 80%)}
   // Le formulaire ScaleFlow redirige vers une page de confirmation qui envoie ce message :
   // on ferme la modale et on ouvre la confirmation en pleine page.
   window.addEventListener("message", (e) => {
-    if (e.source !== frame.contentWindow) return;
+    if (!frame || e.source !== frame.contentWindow) return;
     if (!ALLOWED_ORIGINS.includes(e.origin)) return;
     if (!e.data || e.data.type !== CONFIRMATION_MESSAGE) return;
     setTimeout(() => { close(applyEl); location.href = CONFIRMATION_URL; }, CONFIRMATION_DELAY_MS);

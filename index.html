@@ -330,6 +330,20 @@ footer button:hover{color:oklch(0.13 0.005 85 / 80%)}
     [applyEl, legalEl].forEach((el) => el.classList.contains("open") && close(el));
   });
 
+  // Conversion Meta (« Prospect » / Lead) : ScaleFlow prévient la page quand le formulaire
+  // est entièrement envoyé — même logique que les LP Lovable Alex et Angel.
+  let leadSent = false;
+  window.addEventListener("message", (e) => {
+    if (e.origin !== "https://p.scaleflow.fr") return;
+    const d = e.data || {};
+    if (d.type !== "scaleflow:conversion" || d.event !== "form_submitted") return;
+    const closer = Object.keys(CLOSERS).find((n) => CLOSERS[n].form.endsWith("/" + d.formId));
+    if (!closer || leadSent) return;
+    leadSent = true;
+    const id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
+    if (window.fbq) fbq("track", "Lead", { content_name: closer === "alex" ? "Alex" : "Angel" }, { eventID: id });
+  });
+
   // Le formulaire ScaleFlow redirige vers une page de confirmation qui envoie ce message :
   // on ferme la modale et on ouvre la confirmation en pleine page.
   window.addEventListener("message", (e) => {

@@ -172,6 +172,32 @@ footer button:hover{color:oklch(0.13 0.005 85 / 80%)}
     <p>Ce site ne fait pas partie de Facebook ni de Meta Platforms, Inc., et n'est en aucun cas affilié, soutenu ou administré par Meta. FACEBOOK et META sont des marques déposées de Meta Platforms, Inc.</p>
   </div>
 </footer>
+<!-- ===== DA INVERSÉE (beige / noir) — propre à cette page ===== -->
+<style>
+body{background:var(--foreground)}
+/* Haut : beige */
+.top{background-color:var(--foreground);background-image:radial-gradient(ellipse 80% 50% at 50% 0%,oklch(0.85 0.11 88 / 30%),transparent 72%);color:var(--background)}
+.top h1 em{color:oklch(0.5 0.11 78)}
+.top .why{color:oklch(0.35 0.01 85)}
+.top .why b{color:var(--background)}
+.top .player{border-color:oklch(0.6 0.12 82 / 35%);box-shadow:0 16px 38px -20px oklch(0.35 0.06 70 / 45%)}
+.top .goal{border-color:oklch(0.6 0.12 82 / 40%);background:oklch(0.88 0.1 92 / 30%);color:oklch(0.42 0.1 78)}
+.top .goal i{background:oklch(0.6 0.12 82)}
+/* Questions : noir */
+.qa{background-color:var(--background);background-image:var(--gradient-hero);color:var(--foreground)}
+.qa .player{background:oklch(0.18 0.008 85)}
+/* Témoignages : beige */
+.temo{background-color:var(--foreground);background-image:radial-gradient(ellipse 80% 50% at 50% 0%,oklch(0.85 0.11 88 / 30%),transparent 72%);color:var(--background)}
+.temo h2 em{text-decoration-color:oklch(0.6 0.12 82)}
+.proof-grid img{box-shadow:0 16px 38px -20px oklch(0.35 0.06 70 / 45%)}
+.yt{border-color:oklch(0.6 0.12 82 / 50%);background:oklch(0.88 0.1 92 / 30%);color:oklch(0.42 0.1 78)}
+.yt:hover{background:oklch(0.88 0.1 92 / 45%)}
+/* Pied de page : noir */
+footer{background:var(--background);color:var(--foreground)}
+footer p{color:oklch(0.97 0.01 90 / 45%)}
+footer button{text-decoration-color:oklch(0.97 0.01 90 / 30%)}
+footer button:hover{color:oklch(0.97 0.01 90 / 80%)}
+</style>
 </main>
 
 <!-- ===== MODALES ===== -->

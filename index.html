@@ -295,8 +295,8 @@ footer button:hover{color:oklch(0.13 0.005 85 / 80%)}
      Change uniquement les pourcentages ("part") : le total doit faire 100.
      Test : ajoute ?closer=alex ou ?closer=angel à l'adresse pour forcer un closer. */
   const CLOSERS = {
-    alex:  { part: 50, form: "https://p.scaleflow.fr/f/ftndmkt3qxph", confirmation: "/confirmation-alex/" },
-    angel: { part: 50, form: "https://p.scaleflow.fr/f/mbgwfq6e7vr9", confirmation: "/confirmation-angel/" },
+    alex:  { part: 0, form: "https://p.scaleflow.fr/f/ftndmkt3qxph", confirmation: "/confirmation-alex/" },
+    angel: { part: 100, form: "https://p.scaleflow.fr/f/mbgwfq6e7vr9", confirmation: "/confirmation-angel/" },
   };
   /* ====================================================================== */
 
@@ -306,7 +306,7 @@ footer button:hover{color:oklch(0.13 0.005 85 / 80%)}
     if (forced && CLOSERS[forced]) return forced;            // mode test, non mémorisé
     try {
       const saved = localStorage.getItem(STORE_KEY);
-      if (saved && CLOSERS[saved]) return saved;              // même closer s'il revient
+      if (saved && CLOSERS[saved] && CLOSERS[saved].part > 0) return saved; // même closer s'il revient (sauf si sa part est à 0)
     } catch (e) {}
     const names = Object.keys(CLOSERS);
     const total = names.reduce((s, n) => s + CLOSERS[n].part, 0);

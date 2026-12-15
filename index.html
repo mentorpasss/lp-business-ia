@@ -300,7 +300,7 @@ footer button:hover{color:oklch(0.13 0.005 85 / 80%)}
   };
   /* ====================================================================== */
 
-  const STORE_KEY = "lp_closer";
+  const STORE_KEY = "lp_closer_v2"; // v2 : tout le monde est retiré au sort le 15/12
   const pickCloser = () => {
     const forced = new URLSearchParams(location.search).get("closer");
     if (forced && CLOSERS[forced]) return forced;            // mode test, non mémorisé

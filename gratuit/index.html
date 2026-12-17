@@ -295,12 +295,11 @@ footer button:hover{color:oklch(0.13 0.005 85 / 80%)}
      Change uniquement les pourcentages ("part") : le total doit faire 100.
      Test : ajoute ?closer=alex ou ?closer=angel à l'adresse pour forcer un closer. */
   const CLOSERS = {
-    alex:  { part: 50, form: "https://p.scaleflow.fr/f/ftndmkt3qxph", confirmation: "/confirmation-alex/" },
-    angel: { part: 50, form: "https://p.scaleflow.fr/f/mbgwfq6e7vr9", confirmation: "/confirmation-angel/" },
+    roman: { part: 100, form: "https://p.scaleflow.fr/f/kfrmkedsbqfy", confirmation: "/confirmation-gratuit/" },
   };
   /* ====================================================================== */
 
-  const STORE_KEY = "lp_closer_v2"; // v2 : tout le monde est retiré au sort le 15/12
+  const STORE_KEY = "lp_closer_gratuit"; // v2 : tout le monde est retiré au sort le 15/12
   const pickCloser = () => {
     const forced = new URLSearchParams(location.search).get("closer");
     if (forced && CLOSERS[forced]) return forced;            // mode test, non mémorisé
@@ -404,7 +403,7 @@ footer button:hover{color:oklch(0.13 0.005 85 / 80%)}
     if (!closer || leadSent) return;
     leadSent = true;
     const id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
-    if (window.fbq) fbq("track", "Lead", { content_name: closer === "alex" ? "Alex" : "Angel" }, { eventID: id });
+    if (window.fbq) fbq("track", "Lead", { content_name: "Roman" }, { eventID: id });
   });
 
   // Le formulaire ScaleFlow redirige vers une page de confirmation qui envoie ce message :

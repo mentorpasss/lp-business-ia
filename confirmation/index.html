@@ -26,8 +26,8 @@ fbq('track','PageView');
 
 <script>
 // Page générique : redirige vers la confirmation du closer attribué sur la LP.
-(function(){var c="alex";try{var s=localStorage.getItem("lp_closer_v2");if(s==="alex"||s==="angel")c=s;}catch(e){}
-if(window.parent===window)location.replace("/confirmation-"+c+"/");})();
+(function(){var c="alex";try{var s=localStorage.getItem("lp_closer_v3");if(s==="alex"||s==="angel"||s==="roman")c=s;}catch(e){}
+if(window.parent===window)location.replace(c==="roman"?"/confirmation-gratuit/":"/confirmation-"+c+"/");})();
 </script>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">

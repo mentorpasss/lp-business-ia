@@ -295,13 +295,13 @@ footer button:hover{color:oklch(0.13 0.005 85 / 80%)}
      Change uniquement les pourcentages ("part") : le total doit faire 100.
      Test : ajoute ?closer=alex ou ?closer=angel à l'adresse pour forcer un closer. */
   const CLOSERS = {
-    alex:  { part: 40, form: "https://p.scaleflow.fr/f/ftndmkt3qxph", confirmation: "/confirmation-alex/" },
-    angel: { part: 40, form: "https://p.scaleflow.fr/f/mbgwfq6e7vr9", confirmation: "/confirmation-angel/" },
-    roman: { part: 20, form: "https://p.scaleflow.fr/f/kfrmkedsbqfy", confirmation: "/confirmation-gratuit/" },
+    alex:  { part: 0, form: "https://p.scaleflow.fr/f/ftndmkt3qxph", confirmation: "/confirmation-alex/" },
+    angel: { part: 70, form: "https://p.scaleflow.fr/f/mbgwfq6e7vr9", confirmation: "/confirmation-angel/" },
+    roman: { part: 30, form: "https://p.scaleflow.fr/f/kfrmkedsbqfy", confirmation: "/confirmation-gratuit/" },
   };
   /* ====================================================================== */
 
-  const STORE_KEY = "lp_closer_v3"; // v3 : nouveau tirage pour tous le 20/12 (40/40/20)
+  const STORE_KEY = "lp_closer_v4"; // v4 : nouveau tirage pour tous le 23/12 (0/70/30)
   const pickCloser = () => {
     const forced = new URLSearchParams(location.search).get("closer");
     if (forced && CLOSERS[forced]) return forced;            // mode test, non mémorisé

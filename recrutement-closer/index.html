@@ -12,6 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap">
 
+<!-- Suivi ScaleFlow -->
+<script src="https://p.scaleflow.fr/sf.js" async></script>
+
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zp3wl812lj");
@@ -35,6 +38,7 @@ body{min-height:100vh;display:flex;flex-direction:column;background:var(--backgr
 main{flex:1}
 img,svg{display:block}
 a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;cursor:pointer}
 .wrap{margin:0 auto;width:100%;max-width:28rem}
 @media(min-width:640px){.wrap{max-width:36rem}}
 .ico{width:1.25rem;height:1.25rem;flex-shrink:0}
@@ -84,12 +88,11 @@ footer{border-top:1px solid var(--border);padding:1.5rem 1rem 2rem;text-align:ce
     </div>
 
     <div class="cta-box">
-      <!-- LIEN : remplacer # par le lien du formulaire de candidature -->
-      <a class="cta" id="postuler" href="#" target="_blank" rel="noopener noreferrer">
+      <button type="button" class="cta" id="postuler">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 5-5-5-5M13 17l5-5-5-5"/></svg>
         <span>Postuler ici pour rejoindre l'équipe 🚀</span>
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg>
-      </a>
+      </button>
     </div>
   </div>
 </section>
@@ -98,5 +101,33 @@ footer{border-top:1px solid var(--border);padding:1.5rem 1rem 2rem;text-align:ce
   <p>© MentorPass. Tous droits réservés.</p>
   <p>Ce site ne fait pas partie de Facebook ni de Meta Platforms, Inc.</p>
 </footer>
+<style>
+.overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgb(0 0 0 / .8)}
+.overlay.open{display:flex;animation:fade .2s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.dialog{position:relative;display:flex;flex-direction:column;overflow:hidden;height:86vh;width:94vw;max-width:32rem;border-radius:1.5rem;border:1px solid oklch(0.88 0.1 92 / 25%);background:var(--background);box-shadow:0 25px 50px -12px rgb(0 0 0 / .25)}
+.dialog iframe{flex:1;width:100%;height:100%;border:0}
+.close{position:absolute;right:1rem;top:1rem;z-index:2;opacity:.7;color:var(--foreground);border-radius:.25rem;transition:opacity .15s}
+.close:hover{opacity:1}
+.close svg{width:1rem;height:1rem}
+</style>
+<div class="overlay" id="apply" role="dialog" aria-modal="true" aria-label="Candidature closer">
+  <div class="dialog">
+    <button type="button" class="close" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <iframe id="sf-frame" title="Recrutement Closer"></iframe>
+  </div>
+</div>
+<script>
+{
+  const FORM = "https://p.scaleflow.fr/f/rav8_AJKg3hS";
+  const ov = document.getElementById("apply"), frame = document.getElementById("sf-frame");
+  const open = () => { if (!frame.src) frame.src = FORM; ov.classList.add("open"); document.body.style.overflow = "hidden"; };
+  const close = () => { ov.classList.remove("open"); document.body.style.overflow = ""; };
+  document.getElementById("postuler").addEventListener("click", open);
+  ov.querySelector(".close").addEventListener("click", close);
+  ov.addEventListener("click", (e) => { if (e.target === ov) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+}
+</script>
 </body>
 </html>

@@ -66,6 +66,17 @@ button{font:inherit;color:inherit;background:none;cursor:pointer}
   .cta{padding:1rem 1.5rem;font-size:1rem}
 }
 
+.sep{margin:2.5rem auto 2rem;max-width:20rem;border:0;height:1px;background:linear-gradient(90deg,transparent,oklch(0.88 0.1 92 / 45%),transparent)}
+.team h2{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.team .cards{margin-top:1.25rem;display:grid;gap:1rem}
+.card{display:flex;align-items:center;gap:1rem;text-align:left;border-radius:1.25rem;border:1px solid oklch(0.88 0.1 92 / 25%);background:oklch(0.18 0.008 85);padding:1rem}
+.card img{width:4.5rem;height:4.5rem;flex-shrink:0;border-radius:9999px;object-fit:cover;border:2px solid oklch(0.88 0.1 92 / 70%)}
+.card b{display:block;font-size:1rem;font-weight:800}
+.card small{display:block;font-size:.8rem;color:var(--muted-foreground)}
+.card .com{margin-top:.35rem;font-size:.9rem;line-height:1.35;color:var(--muted-foreground)}
+.card .com strong{font-size:1.35rem;font-weight:800;color:var(--gold)}
+@media(min-width:640px){.team .cards{grid-template-columns:1fr 1fr}.card{flex-direction:column;text-align:center}.team h2{font-size:1.5rem}}
+
 footer{border-top:1px solid var(--border);padding:1.5rem 1rem 2rem;text-align:center;font-size:.75rem;line-height:1.6;color:var(--muted-foreground)}
 </style>
 </head>
@@ -93,6 +104,22 @@ footer{border-top:1px solid var(--border);padding:1.5rem 1rem 2rem;text-align:ce
         <span>Postuler ici pour rejoindre l'équipe 🚀</span>
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg>
       </button>
+    </div>
+    <hr class="sep">
+    <div class="team">
+      <h2>Ils sont closers chez <em style="color:var(--gold)">MentorPass</em></h2>
+      <div class="cards">
+        <div class="card">
+          <img src="/assets/closer-alex.jpg" alt="Alex" width="72" height="72" loading="lazy">
+          <div><b>Alex</b><small>Closer chez MentorPass</small>
+            <p class="com"><strong>6&nbsp;100&nbsp;€</strong> de commission sur les 30 derniers jours</p></div>
+        </div>
+        <div class="card">
+          <img src="/assets/closer-angel.jpg" alt="Angel" width="72" height="72" loading="lazy">
+          <div><b>Angel</b><small>Closer chez MentorPass</small>
+            <p class="com"><strong>4&nbsp;500&nbsp;€</strong> de commission sur les 30 derniers jours</p></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>

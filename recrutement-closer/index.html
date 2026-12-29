@@ -20,6 +20,24 @@
 <script src="https://fast.wistia.com/embed/5dz3568cbl.js" async type="module"></script>
 <style>wistia-player[media-id='5dz3568cbl']:not(:defined){background:center / contain no-repeat url('https://fast.wistia.com/embed/medias/5dz3568cbl/swatch');display:block;filter:blur(5px);padding-top:56.25%}</style>
 
+<!-- Meta Pixel (recrutement closer) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1824475015487176');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1824475015487176&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zp3wl812lj");
@@ -255,6 +273,20 @@ footer button:hover{color:oklch(0.13 0.005 85 / 80%)}
   }));
   legalEl.addEventListener("click", (e) => { if (e.target === legalEl || e.target.closest("[data-close]")) closeL(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && legalEl.classList.contains("open")) closeL(); });
+}
+</script>
+<script>
+/* Prospect (Lead) quand le formulaire ScaleFlow « Recrutement Closer » est envoyé */
+{
+  let sent = false;
+  window.addEventListener("message", (e) => {
+    if (e.origin !== "https://p.scaleflow.fr") return;
+    const d = e.data || {};
+    if (d.type !== "scaleflow:conversion" || d.event !== "form_submitted" || d.formId !== "rav8_AJKg3hS" || sent) return;
+    sent = true;
+    const id = (crypto.randomUUID && crypto.randomUUID()) || String(Date.now());
+    if (window.fbq) fbq("track", "Lead", { content_name: "Recrutement Closer" }, { eventID: id });
+  });
 }
 </script>
 </body>

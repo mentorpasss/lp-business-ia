@@ -75,7 +75,13 @@ button{font:inherit;color:inherit;background:none;cursor:pointer}
 .card .com strong{font-size:1.35rem;font-weight:800;color:var(--gold)}
 @media(min-width:640px){.team .cards{grid-template-columns:1fr 1fr}.card{flex-direction:column;text-align:center}.team h2{font-size:1.5rem}}
 
-footer{border-top:1px solid var(--border);padding:1.5rem 1rem 2rem;text-align:center;font-size:.75rem;line-height:1.6;color:var(--muted-foreground)}
+footer{background:var(--foreground);color:var(--background);padding:2rem 1rem 1.5rem}
+footer .line{height:1px;width:100%;background:linear-gradient(to right,transparent,oklch(0.88 0.1 92 / 40%),transparent)}
+footer p{margin-top:1rem;text-align:center;font-size:.62rem;line-height:1.6;color:oklch(0.13 0.005 85 / 45%)}
+footer p+p{margin-top:.5rem}
+footer button{font-weight:600;text-decoration:underline;text-decoration-color:oklch(0.13 0.005 85 / 30%);text-underline-offset:2px;transition:color .15s}
+footer button:hover{color:oklch(0.13 0.005 85 / 80%)}
+@media(min-width:640px){footer{padding:2rem 1.5rem 1.5rem}}
 </style>
 <style>
 .ok{display:flex;margin:0 auto;width:4rem;height:4rem;align-items:center;justify-content:center;border-radius:9999px;background:oklch(0.88 0.1 92 / 12%);border:1px solid oklch(0.88 0.1 92 / 45%);color:var(--gold)}
@@ -102,8 +108,105 @@ footer{border-top:1px solid var(--border);padding:1.5rem 1rem 2rem;text-align:ce
 </section>
 </main>
 <footer>
-  <p>© MentorPass. Tous droits réservés.</p>
-  <p>Ce site ne fait pas partie de Facebook ni de Meta Platforms, Inc.</p>
+  <div class="wrap">
+    <div class="line"></div>
+    <p>En poursuivant, vous acceptez nos <button type="button" data-legal="mentions">Conditions Générales d'Utilisation</button> ainsi que notre <button type="button" data-legal="policy">Politique de confidentialité</button>. Vous pouvez vous désinscrire de nos communications à tout moment.</p>
+    <p>Ce site ne fait pas partie de Facebook ni de Meta Platforms, Inc., et n'est en aucun cas affilié, soutenu ou administré par Meta. FACEBOOK et META sont des marques déposées de Meta Platforms, Inc.</p>
+    <p><b>Clause de non-garantie :</b> les résultats et témoignages présentés ne sont pas typiques et ne sont pas garantis. Ils dépendent du travail, de l'expérience et de la situation de chacun. Nous ne promettons aucun résultat précis.</p>
+  </div>
 </footer>
+
+<!-- ===== MENTIONS LÉGALES / CONFIDENTIALITÉ ===== -->
+<style>
+.overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgb(0 0 0 / .8)}
+.overlay.open{display:flex;animation:fade .2s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.dialog{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:1.5rem;border:1px solid oklch(0.88 0.1 92 / 25%);background:var(--background);box-shadow:0 25px 50px -12px rgb(0 0 0 / .25)}
+.close{position:absolute;right:1rem;top:1rem;z-index:2;opacity:.7;color:var(--foreground);border-radius:.25rem;transition:opacity .15s}
+.close:hover{opacity:1}
+.close svg{width:1rem;height:1rem}
+.dialog.legal{max-height:86vh;width:92vw;max-width:32rem}
+.lg-head{flex-shrink:0;border-bottom:1px solid oklch(0.88 0.1 92 / 20%);padding:1.5rem 1.25rem 1rem;text-align:left}
+.lg-head h2{font-size:1rem;font-weight:800;letter-spacing:-.025em}
+.lg-head p{margin-top:.375rem;font-size:.75rem;line-height:1.625;color:var(--muted-foreground)}
+.lg-body{min-height:0;flex:1;overflow-y:auto;padding:1.25rem}
+.lg-sec+.lg-sec{margin-top:1.25rem}
+.lg-sec h3{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.625rem}
+.lg-sec p,.lg-li{font-size:.875rem;line-height:1.625;color:var(--muted-foreground)}
+.lg-sec>*+*{margin-top:.75rem}
+.lg-li{display:flex;gap:.625rem}
+.lg-li::before{content:"";margin-top:.5rem;height:.25rem;width:.25rem;flex-shrink:0;border-radius:9999px;background:var(--gold)}
+.lg-sub b{display:block;font-size:.875rem;font-weight:700;color:var(--foreground);margin-bottom:.5rem}
+.lg-sub p+p{margin-top:.75rem}
+.lg-sec a{font-weight:600;color:var(--foreground);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:2px}
+.lg-upd{margin-top:1.5rem;font-size:.68rem;font-weight:600;color:oklch(0.72 0.015 90 / 70%)}
+@media(min-width:640px){.lg-head h2{font-size:1.125rem}}
+</style>
+<div class="overlay" id="legal" role="dialog" aria-modal="true" aria-labelledby="lg-title">
+  <div class="dialog legal">
+    <button type="button" class="close" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="lg-head"><h2 id="lg-title"></h2><p id="lg-intro"></p></div>
+    <div class="lg-body"><div id="lg-content"></div><p class="lg-upd" id="lg-upd"></p></div>
+  </div>
+</div>
+<script>
+{
+  const EMAIL = "simon@mentorpass.fr";
+  const DOCS = {
+    mentions: {
+      title: "Mentions légales",
+      intro: "Informations légales relatives à l'éditeur, à l'hébergement et à l'utilisation du présent site.",
+      updated: "7 août 2026",
+      sections: [
+        ["Éditeur du site", [["p","Le présent site est édité par :"],["li","BUSINESS SKOOL LLC — Société à responsabilité limitée de droit émirati"],["li","Enregistrée auprès de Sharjah Freezone sous le numéro de licence : 2535756.01"],["li","Siège social : Sharjah Media City, Sharjah, UAE"],["li","Représentée par : Monsieur Simon PRADAL, en qualité de dirigeant"],["li","E-mail : simon@mentorpass.fr"]]],
+        ["Directeur de la publication", [["p","Le directeur de la publication est Simon PRADAL."]]],
+        ["Hébergement", [["p","Le présent site est hébergé par le prestataire d'hébergement utilisé par l'éditeur du site."]]],
+        ["Propriété intellectuelle", [["p","L'ensemble des contenus présents sur ce site (textes, images, vidéos, graphismes, logos, icônes, éléments visuels, etc.) est protégé par les dispositions relatives à la propriété intellectuelle. Toute reproduction, représentation, modification, publication, transmission ou exploitation, totale ou partielle, sans autorisation préalable écrite de l'éditeur est interdite."]]],
+        ["Responsabilité", [["p","L'éditeur s'efforce d'assurer l'exactitude et la mise à jour des informations diffusées sur le site. Toutefois, il ne saurait être tenu responsable des erreurs, omissions ou d'une indisponibilité temporaire du site. L'utilisateur reconnaît utiliser les informations disponibles sous sa seule responsabilité."]]],
+        ["Liens externes", [["p","Le site peut contenir des liens vers des sites tiers. L'éditeur ne peut être tenu responsable du contenu ou des pratiques de confidentialité de ces sites."]]],
+        ["Droit applicable", [["p","Les présentes mentions légales sont régies par le droit applicable à BUSINESS SKOOL LLC, société établie aux Émirats arabes unis."],["p","Lorsque des dispositions impératives de la législation du pays de résidence de l'utilisateur sont applicables, celles-ci demeurent applicables conformément aux règles en vigueur."],["p","Tout litige sera soumis aux juridictions compétentes conformément à la législation applicable."]]]
+      ]
+    },
+    policy: {
+      title: "Politique de confidentialité",
+      intro: "La présente politique de confidentialité explique comment BUSINESS SKOOL LLC (« nous ») collecte, utilise et protège les données à caractère personnel des utilisateurs de ses sites, tunnels et espaces privés (ci-après le « Site ») ainsi que des prospects et clients de ses programmes, prestations et accompagnements (ci-après les « Utilisateurs » ou le « Client »).",
+      updated: "7 août 2026",
+      sections: [
+        ["1. Responsable du traitement", [["p","Le responsable du traitement est :"],["li","BUSINESS SKOOL LLC"],["li","Société à responsabilité limitée de droit émirati"],["li","Enregistrée auprès de Sharjah Freezone sous le numéro de licence : 2535756.01"],["li","Siège social : Sharjah Media City, Sharjah, UAE"],["li","Représentée par Monsieur Simon PRADAL, en qualité de dirigeant"],["li","E-mail : simon@mentorpass.fr"],["p","Pour toute question relative à vos données personnelles, vous pouvez nous contacter à cette adresse e-mail."]]],
+        ["2. Données que nous collectons", [["p","Nous pouvons notamment collecter les données suivantes :"],["li","Données d'identification et de contact : prénom, adresse e-mail et numéro de téléphone."],["li","Données relatives à votre demande : informations communiquées via nos formulaires, formulaires de prise de rendez-vous et toute information que vous choisissez volontairement de nous transmettre dans le cadre de votre demande."],["li","Données de navigation : adresse IP, type de navigateur, pages consultées, temps de visite, interactions avec nos pages, provenance des campagnes publicitaires, cookies et traceurs."],["li","Échanges avec nous : messages envoyés par e-mail, via formulaires ou tout autre canal de communication utilisé dans le cadre de nos échanges."],["p","Le caractère obligatoire ou facultatif des données est indiqué lors de la collecte. Sans certaines données, nous pourrions ne pas être en mesure de répondre à votre demande ou de fournir le service demandé."]]],
+        ["3. Finalités et bases légales", [["sub","Gestion des prospects et clients",["Traitement des demandes de contact, gestion des prises de rendez-vous, échanges avec les prospects, accompagnement et support client.","Base légale : exécution de mesures précontractuelles, exécution du contrat ou intérêt légitime selon la nature de la relation."]],["sub","Prospection commerciale et marketing",["Envoi d'e-mails d'information, de contenus éducatifs, d'offres commerciales relatives à nos services, ainsi que relances à la suite d'une demande de contact, d'une inscription, d'une prise de rendez-vous ou de l'envoi d'un formulaire.","Base légale : consentement lorsque celui-ci est requis ou intérêt légitime à développer notre activité dans les cas autorisés par la réglementation applicable, avec possibilité de vous opposer à la prospection à tout moment."]],["sub","Amélioration du Site et des services",["Statistiques de fréquentation, mesure des performances de nos pages et campagnes publicitaires, analyse des conversions et amélioration de l'expérience utilisateur.","Base légale : consentement lorsque celui-ci est requis pour l'utilisation de cookies ou traceurs non essentiels et intérêt légitime pour les traitements ne nécessitant pas de consentement."]],["sub","Respect des obligations légales",["Conservation des informations nécessaires au respect de nos obligations légales, administratives, comptables ou réglementaires et réponse aux demandes des autorités compétentes.","Base légale : obligation légale."]]]],
+        ["4. Destinataires de vos données", [["p","Vos données peuvent être transmises :"],["li","aux membres de notre équipe et à nos collaborateurs habilités ;"],["li","à nos sous-traitants techniques et outils : plateformes de création de sites, tunnels et formulaires, CRM, outils de prise de rendez-vous, outils d'e-mailing, solutions d'analytics, outils d'automatisation et plateformes publicitaires, notamment Meta ;"],["li","aux prestataires nécessaires au fonctionnement et à la sécurisation de nos services."],["p","Ces prestataires peuvent traiter vos données uniquement dans le cadre des services qu'ils nous fournissent et conformément à leurs obligations contractuelles et réglementaires."],["p","Nous ne revendons pas vos données personnelles à des tiers."]]],
+        ["5. Transferts internationaux de données", [["p","BUSINESS SKOOL LLC étant établie aux Émirats arabes unis, certaines données personnelles peuvent être traitées ou accessibles en dehors de l'Union européenne."],["p","Par ailleurs, certains de nos prestataires techniques, d'hébergement, d'e-mailing, d'analytics, de prise de rendez-vous ou de marketing peuvent également être situés en dehors de l'Union européenne."],["p","Lorsque la réglementation européenne relative à la protection des données s'applique et qu'un transfert international de données nécessite des garanties particulières, nous veillons, lorsque cela est requis, à ce que ce transfert repose sur un mécanisme reconnu par la réglementation applicable, notamment une décision d'adéquation ou des garanties appropriées telles que les clauses contractuelles types adoptées par la Commission européenne."],["p","Vous pouvez nous contacter à simon@mentorpass.fr pour obtenir davantage d'informations concernant les transferts internationaux de vos données."]]],
+        ["6. Durées de conservation", [["li","Prospects : les données peuvent être conservées jusqu'à 3 ans après le dernier contact actif, sous réserve des règles applicables et de l'exercice de vos droits."],["li","Clients : pendant la durée de la relation contractuelle, puis pendant la durée nécessaire au respect de nos obligations légales, comptables, fiscales ou à la défense de nos droits."],["li","Données de navigation et cookies : pendant une durée limitée conformément à la réglementation applicable et aux finalités des traceurs concernés."],["p","Au-delà des durées nécessaires, les données sont supprimées ou anonymisées, sauf obligation légale imposant une conservation plus longue."]]],
+        ["7. Vos droits", [["p","Selon la réglementation applicable à votre situation, vous pouvez notamment disposer des droits suivants :"],["li","droit d'accès ;"],["li","droit de rectification ;"],["li","droit à l'effacement (« droit à l'oubli ») ;"],["li","droit à la limitation du traitement ;"],["li","droit d'opposition, notamment à la prospection commerciale ;"],["li","droit à la portabilité des données lorsque les conditions légales sont réunies ;"],["li","droit de retirer votre consentement à tout moment lorsque le traitement repose sur celui-ci."],["p","Pour exercer ces droits, vous pouvez nous contacter à :"],["li","simon@mentorpass.fr"],["p","Nous pourrons vous demander certaines informations permettant de vérifier votre identité lorsque cela est nécessaire."],["p","Lorsque le RGPD est applicable à votre situation, vous disposez également du droit d'introduire une réclamation auprès de l'autorité de contrôle compétente, notamment auprès de la CNIL en France."]]],
+        ["8. Cookies et traceurs", [["p","Notre Site peut utiliser différents types de cookies et traceurs :"],["li","Cookies techniques nécessaires au fonctionnement du Site."],["li","Cookies de mesure d'audience permettant de comprendre l'utilisation du Site et d'améliorer ses performances."],["li","Cookies et traceurs publicitaires, notamment le Meta Pixel, permettant de mesurer les performances de nos campagnes publicitaires, d'analyser les conversions, de mesurer certaines actions effectuées sur le Site et d'améliorer nos actions marketing."],["p","Lorsque la réglementation l'exige, les cookies et traceurs non essentiels sont déposés après obtention de votre consentement. Le Meta Pixel n'est pas chargé pour les visiteurs situés dans les régions où la réglementation exige un consentement préalable (notamment l'Union européenne, le Royaume-Uni et la Suisse)."],["p","Vous pouvez :"],["li","vous opposer à tout moment au suivi publicitaire en nous contactant à simon@mentorpass.fr ;"],["li","paramétrer votre navigateur afin de refuser tout ou partie des cookies ou activer un signal de refus global (Global Privacy Control)."],["p","Le refus de certains cookies peut limiter certaines fonctionnalités ou empêcher la personnalisation de certaines parties du Site."]]],
+        ["9. Sécurité", [["p","Nous mettons en œuvre des mesures techniques et organisationnelles raisonnables afin de protéger vos données personnelles contre la perte, l'accès non autorisé, la divulgation, l'utilisation abusive ou l'altération."],["p","Ces mesures peuvent notamment comprendre la gestion des accès, l'utilisation de mots de passe, la sécurisation des comptes et outils utilisés, les sauvegardes ainsi que le recours à des prestataires présentant des garanties de sécurité appropriées."]]],
+        ["10. Modifications de la politique de confidentialité", [["p","La présente politique de confidentialité peut être mise à jour à tout moment, notamment afin de tenir compte de l'évolution de nos services, de nos outils ou de la réglementation applicable."],["p","La version en vigueur est celle accessible sur le Site à la date de votre visite."],["p","En cas de modification substantielle, nous pourrons vous en informer par tout moyen approprié, notamment par e-mail ou par notification sur le Site."]]]
+      ]
+    }
+  };
+
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const withEmail = (s) => esc(s).split(EMAIL).join(`<a href="mailto:${EMAIL}">${EMAIL}</a>`);
+  const block = (b) => b[0] === "li" ? `<div class="lg-li"><span>${withEmail(b[1])}</span></div>`
+    : b[0] === "sub" ? `<div class="lg-sub"><b>${esc(b[1])}</b>${b[2].map((x) => `<p>${withEmail(x)}</p>`).join("")}</div>`
+    : `<p>${withEmail(b[1])}</p>`;
+  const legalEl = document.getElementById("legal");
+  let lastFocus = null;
+  const openL = () => { lastFocus = document.activeElement; legalEl.classList.add("open"); document.body.style.overflow = "hidden"; legalEl.querySelector(".close").focus(); };
+  const closeL = () => { legalEl.classList.remove("open"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
+  document.querySelectorAll("[data-legal]").forEach((b) => b.addEventListener("click", () => {
+    const d = DOCS[b.dataset.legal];
+    document.getElementById("lg-title").textContent = d.title;
+    document.getElementById("lg-intro").textContent = d.intro;
+    document.getElementById("lg-upd").textContent = "Dernière mise à jour : " + d.updated;
+    document.getElementById("lg-content").innerHTML = d.sections.map(([h, bl]) => `<div class="lg-sec"><h3>${esc(h)}</h3>${bl.map(block).join("")}</div>`).join("");
+    legalEl.querySelector(".lg-body").scrollTop = 0;
+    openL();
+  }));
+  legalEl.addEventListener("click", (e) => { if (e.target === legalEl || e.target.closest("[data-close]")) closeL(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && legalEl.classList.contains("open")) closeL(); });
+}
+</script>
 </body>
 </html>

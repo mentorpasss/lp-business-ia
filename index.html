@@ -320,6 +320,7 @@ footer button:hover{color:oklch(0.13 0.005 85 / 80%)}
     return chosen;
   };
   const CLOSER = pickCloser();
+  try { window.clarity && clarity("set", "closer", CLOSER); } catch (e) {}  // diagnostic : closer tiré, visible dans Clarity
   document.documentElement.dataset.closer = CLOSER;
 
   const CONFIRMATION_URL = CLOSERS[CLOSER].confirmation;
